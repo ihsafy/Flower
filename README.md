@@ -1,48 +1,67 @@
-# 🌻 Helianthus annuus Detection using Hybrid YOLOv11
+# 🌻 Helianthus annuus Detection Using Hybrid YOLOv11
 
-This project presents a **hybrid object detection framework based on YOLOv11** for accurate detection of **Helianthus annuus (sunflower)** from images.  
-The model integrates **convolutional feature extraction, multi-scale feature fusion, and anchor-free detection**, enabling robust and efficient performance.
+A complete **hybrid object detection framework** based on **YOLOv11** for accurate detection of **Helianthus annuus (sunflower)** from images.  
+The system integrates **CNN-based feature extraction, multi-scale feature fusion, and anchor-free detection**, making it robust, efficient, and suitable for real-world agricultural applications.
 
 ---
 
-## 📌 Project Overview
+## 📌 Project Summary
 
-- **Task**: Object Detection  
-- **Target Class**: Helianthus annuus  
-- **Model**: YOLOv11 (Hybrid architecture)  
+- **Problem Type**: Object Detection  
+- **Target Class**: *Helianthus annuus* (Sunflower)  
+- **Model Architecture**: YOLOv11 (Hybrid)  
 - **Framework**: Ultralytics YOLO  
-- **Environment**: Google Colab (GPU)  
+- **Training Platform**: Google Colab (GPU)  
+- **Application Domain**: Agriculture, Botany, Plant Phenotyping  
 
 ---
 
-## 🧠 Why YOLOv11 (Hybrid Model)?
+## 🧠 Hybrid YOLOv11 Architecture
 
-YOLOv11 inherently acts as a **hybrid model**, combining:
-- CNN-based backbone for feature extraction
-- PAN/FPN neck for multi-scale feature fusion
-- Anchor-free detection head for precise localization
+YOLOv11 functions as a **hybrid detection model**, consisting of:
 
-This design ensures:
-- High detection accuracy
-- Fast inference
-- Strong generalization for plant imagery
+- **Backbone**: CNN-based feature extractor  
+- **Neck**: PAN/FPN for multi-scale feature aggregation  
+- **Head**: Anchor-free detection head for precise localization  
+
+### Advantages
+- High detection accuracy  
+- Real-time inference  
+- Improved generalization for plant imagery  
+- Reduced dependency on anchor tuning  
 
 ---
 
 ## 📂 Dataset Structure
 
+The dataset follows the standard **YOLO format** with normalized bounding boxes.
+
+```text
+Data/
+├── train/
+│   ├── images/
+│   └── labels/
+├── val/
+│   ├── images/
+│   └── labels/
+└── data.yaml
 
 
 
+🛠️ Installation & Requirements
+Clone Repository
+git clone https://github.com/ihsafy/Face.git
+cd Face
+
+Install Dependencies
+pip install ultralytics opencv-python matplotlib seaborn pandas numpy
 
 
-
-
-
+Note: GPU acceleration is recommended for training.
 
 🚀 Model Training
 
-The model was trained using the YOLOv11 nano variant for efficiency and stability.
+The model is trained using the YOLOv11 nano variant for efficiency and stability.
 
 from ultralytics import YOLO
 
@@ -60,9 +79,9 @@ model.train(
 
 📊 Evaluation Metrics
 
-The model was evaluated on the validation set using standard object detection metrics:
+The model is evaluated using standard object detection metrics:
 
-Accuracy (Detection): mAP@0.5
+mAP@0.5
 
 mAP@0.5:0.95
 
@@ -78,13 +97,13 @@ Precision–Recall Curve
 
 Loss Curves
 
-Note: In object detection, accuracy is represented by mAP@0.5, which measures detection correctness and localization quality.
+In object detection, mAP@0.5 is treated as accuracy, measuring both classification and localization quality.
 
 📈 Exploratory Data Analysis (EDA)
 
 The following analyses were performed:
 
-Class distribution
+Class distribution analysis
 
 Bounding box width distribution
 
@@ -92,24 +111,21 @@ Bounding box height distribution
 
 Training loss convergence
 
-These analyses confirm dataset consistency and stable training behavior.
+These analyses confirm dataset consistency and stable optimization.
 
 🖼️ Inference on Custom Images
 
-The trained model supports inference on user-provided images:
+Run inference on any image:
 
 from ultralytics import YOLO
 
 model = YOLO("runs/detect/Helianthus_annuus_YOLOv11_Hybrid/weights/best.pt")
-model.predict(source="/content/image.jpg", conf=0.25, save=True)
+model.predict(source="image.jpg", conf=0.25, save=True)
 
 
-Detected images with bounding boxes are saved automatically.
+Detected images are saved automatically with bounding boxes and confidence scores.
 
-📁 Output Files
-
-After training and evaluation:
-
+📁 Output Directory Structure
 runs/detect/Helianthus_annuus_YOLOv11_Hybrid/
 ├── weights/
 │   ├── best.pt
@@ -120,35 +136,53 @@ runs/detect/Helianthus_annuus_YOLOv11_Hybrid/
 ├── F1_curve.png
 └── results.csv
 
-📝 Conclusion
+📝 Results Summary
 
-The proposed YOLOv11-based hybrid model demonstrates strong performance in detecting Helianthus annuus, achieving high accuracy, precision, and recall.
-The approach is suitable for real-world agricultural and botanical applications, as well as academic research.
+The YOLOv11 hybrid model demonstrates:
 
-📌 Future Scope
+High detection accuracy (mAP@0.5)
+
+Strong precision–recall balance
+
+Stable convergence behavior
+
+Robust performance on unseen validation data
+
+🧪 Research Contributions
+
+Application of YOLOv11 hybrid architecture to plant detection
+
+Empirical evaluation using standard detection metrics
+
+Dataset-level EDA to ensure training reliability
+
+End-to-end reproducible detection pipeline
+
+📌 Future Work
 
 Multi-class plant species detection
 
-Deployment on edge devices
+Edge deployment (Jetson, mobile devices)
 
-Integration with drone or mobile camera systems
+Integration with drone-based monitoring systems
+
+Temporal growth analysis using video streams
+
+📄 Citation
+
+If you use this work in academic research, please cite:
+
+Safy, I.H. (2025).
+Helianthus annuus Detection Using Hybrid YOLOv11.
+GitHub Repository.
 
 👤 Author
 
 IH Safy
-Computer Science & Engineering
-Aspiring AI / ML Engineer
+Department of Computer Science & Engineering
+Aspiring AI / Machine Learning Engineer
 
-⭐ If you find this project useful, feel free to star the repository!
+📜 License
 
-
----
-
-If you want next, I can:
-- 🔹 Make a **short README (conference version)**
-- 🔹 Add **installation & requirements**
-- 🔹 Convert this into **paper sections (Methodology / Results)**
-- 🔹 Write a **GitHub description + tags**
-
-Just tell me 👌
-
+This project is released for academic and educational use.
+For commercial usage, please contact the author.
