@@ -33,38 +33,13 @@ This design ensures:
 
 
 
-Data/
-├── images/
-│ ├── train/
-│ ├── val/
-│ └── test/
-├── labels/
-│ ├── train/
-│ ├── val/
-│ └── test/
-└── data.yaml
 
 
 
-### Label Format (YOLO)
-Each label file follows:
 
-(All values are normalized between 0 and 1)
 
----
 
-## ⚙️ data.yaml Configuration
 
-```yaml
-path: /content/Data
-
-train: images/train
-val: images/val
-test: images/test
-
-nc: 1
-names:
-  - Helianthus annuus
 🚀 Model Training
 
 The model was trained using the YOLOv11 nano variant for efficiency and stability.
@@ -176,3 +151,4 @@ If you want next, I can:
 - 🔹 Write a **GitHub description + tags**
 
 Just tell me 👌
+
